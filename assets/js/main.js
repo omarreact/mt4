@@ -162,7 +162,14 @@
     if (!form || form.dataset.bound) return;
     form.dataset.bound = '1';
     form.noValidate = true;
-    const fields = () => [...form.querySelectorAll('input, select, textarea')].filter((el) => el.type !== 'hidden' && el.type !== 'submit');
+    if (!form.querySelector('[name="website"]')) {
+      const trap = document.createElement('div');
+      trap.setAttribute('aria-hidden', 'true');
+      trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
+      trap.innerHTML = '<label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>';
+      form.appendChild(trap);
+    }
+    const fields = () => [...form.querySelectorAll('input, select, textarea')].filter((el) => el.type !== 'hidden' && el.type !== 'submit' && el.name !== 'website');
     fields().forEach((el) => {
       const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(evt, () => { if (el.getAttribute('aria-invalid')) clearError(el); });
@@ -183,12 +190,57 @@
       });
       if (first) { first.focus(); return; }
       const btn = form.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); }
-      window.setTimeout(() => {
-        form.reset();
-        if (btn) { btn.disabled = false; btn.classList.remove('opacity-60', 'cursor-not-allowed'); }
-        if (ok) { ok.classList.remove('hidden'); ok.setAttribute('role', 'status'); }
-      }, 600);
+      const label = btn ? btn.textContent : '';
+      const busy = (on) => {
+        if (!btn) return;
+        btn.disabled = on;
+        btn.classList.toggle('opacity-60', on);
+        btn.classList.toggle('cursor-not-allowed', on);
+        btn.textContent = on ? 'Sending…' : label;
+      };
+      let err = form.querySelector('.form-error');
+      if (!err) {
+        err = document.createElement('p');
+        err.className = 'form-error hidden mt-4 text-red-400 text-sm font-semibold sm:col-span-2';
+        err.setAttribute('role', 'alert');
+        (ok ? ok.parentNode : form).appendChild(err);
+      }
+      err.classList.add('hidden');
+      const payload = { form: form.id };
+      new FormData(form).forEach((v, k) => { payload[k] = typeof v === 'string' ? v : ''; });
+      const box = form.querySelector('input[type="checkbox"][name="consent"]');
+      if (box) payload.consent = box.checked;
+      busy(true);
+      fetch(window.MT4_FORM_ENDPOINT || '/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((r) => r.json().catch(() => ({})).then((data) => ({ status: r.status, data })))
+        .then(({ status, data }) => {
+          if (data && data.ok) {
+            form.reset();
+            if (ok) { ok.classList.remove('hidden'); ok.setAttribute('role', 'status'); }
+            return;
+          }
+          if (data && data.errors) {
+            let firstBad = null;
+            Object.keys(data.errors).forEach((name) => {
+              const el = form.elements[name];
+              if (el) { setError(el, data.errors[name]); firstBad = firstBad || el; }
+            });
+            if (firstBad) { firstBad.focus(); return; }
+          }
+          err.textContent = status === 429
+            ? 'Too many attempts. Please wait a few minutes and try again.'
+            : 'We could not send your message right now. Please try again in a moment.';
+          err.classList.remove('hidden');
+        })
+        .catch(() => {
+          err.textContent = 'We could not reach the server. Check your connection and try again.';
+          err.classList.remove('hidden');
+        })
+        .finally(() => busy(false));
     });
   }
   ['quote-form', 'contact-form', 'home-subscribe', 'subscribe-form'].forEach((id) => bindForm(document.getElementById(id)));

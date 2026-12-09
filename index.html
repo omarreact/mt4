@@ -6,7 +6,12 @@
   <title>Home | MT4 Grey Label</title>
   <meta name="description" content="MT4 Grey Label and Broker Technology to Go Live in 2 Days" />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Moderustic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="theme-color" content="#000420" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind.config.js"></script>
@@ -29,7 +34,7 @@
     </div>
     <div class="flex items-center gap-5">
       <a href="get-quote/" class="flex items-center gap-2 text-navy-mute hover:text-white transition">
-        <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-[10px]">👤</span>
+        <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center" aria-hidden="true"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         Login - or - Register
       </a>
       <a href="faq/" class="text-navy-mute hover:text-brand transition">Help Center ↗</a>
@@ -42,10 +47,8 @@
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-[72px] gap-4">
       <a href="index.html" class="flex items-center gap-2 shrink-0">
-        <span class="w-9 h-9 rounded-md bg-brand flex items-center justify-center">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 18V10M9 18V6M14 18V12M19 18V4" stroke="#051509" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="text-xl font-bold tracking-tight">MT4<span class="text-brand">Grey</span>Label</span>
+        <svg width="40" height="40" viewBox="0 0 48 48" class="shrink-0" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#50fa7b"/><path d="M12 35V16l12 12 12-15M28 12.5h8.5V21" fill="none" stroke="#000420" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="leading-none"><span class="block text-xl font-extrabold tracking-tight">MT4</span><span class="block text-[10px] font-semibold tracking-[0.28em] text-brand mt-1">GREY LABEL</span></span>
       </a>
 
       <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
@@ -90,11 +93,9 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button type="button" class="hidden md:inline-flex text-white/70 hover:text-white" aria-label="Language">🌐 En</button>
+        <button type="button" class="hidden md:inline-flex items-center gap-1.5 text-white/70 hover:text-white" aria-label="Language"><svg class="h-5 w-5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 2.5 15.2 0 18M12 3c-2.5 2.8-2.5 15.2 0 18"/></svg> En</button>
         <a href="get-quote/" class="hidden sm:inline-flex items-center gap-2 pl-2 pr-5 py-2 rounded-full bg-brand text-navy-deep font-bold text-sm hover:bg-brand-dark transition shadow-[0_0_24px_rgba(80,250,123,0.35)]">
-          <span class="w-8 h-8 rounded-full bg-navy-deep/15 flex items-center justify-center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 18V10M9 18V6M14 18V12M19 18V4" stroke="#051509" stroke-width="2.5" stroke-linecap="round"/></svg>
-          </span>
+          <span class="w-8 h-8 rounded-full bg-navy-deep/15 flex items-center justify-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
           Get Quote
         </a>
         <button type="button" id="mobile-toggle" class="xl:hidden p-2 text-white" aria-label="Menu">
@@ -177,10 +178,10 @@
   <div class="absolute bottom-0 inset-x-0 bg-white text-navy-deep">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
       <ul class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand text-lg">✓</span><span>Technical go-live in about <strong>2 days</strong></span></li>
-        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand text-lg">✓</span><span>One stack: platform, <a href="forex-crm/" class="text-brand font-bold hover:underline">CRM</a> &amp; payments</span></li>
-        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand text-lg">✓</span><span>Start with <a href="forex-grey-label/mt4-grey-label/" class="text-brand font-bold hover:underline">Grey Label</a></span></li>
-        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand text-lg">✓</span><span>Upgrade path to <a href="mt-admin-license/" class="text-brand font-bold hover:underline">Admin License</a></span></li>
+        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Technical go-live in about <strong>2 days</strong></span></li>
+        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>One stack: platform, <a href="forex-crm/" class="text-brand font-bold hover:underline">CRM</a> &amp; payments</span></li>
+        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Start with <a href="forex-grey-label/mt4-grey-label/" class="text-brand font-bold hover:underline">Grey Label</a></span></li>
+        <li class="flex items-center gap-3 py-4 lg:py-5 px-2 lg:px-4 text-sm font-medium"><span class="text-brand"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Upgrade path to <a href="mt-admin-license/" class="text-brand font-bold hover:underline">Admin License</a></span></li>
       </ul>
     </div>
   </div>
@@ -346,9 +347,9 @@
         <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Where the 2-Day Figure Comes From</h2>
         <p class="text-slate-600 mb-8 max-w-md mx-auto">Nothing about our launch is rushed. The heavy lifting happened before you called.</p>
         <ul class="space-y-4 text-left max-w-md mx-auto">
-          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center font-bold" aria-hidden="true">✓</span><div><div class="font-bold">Servers are live</div><p class="text-sm text-slate-500">No waiting on hardware or hosting.</p></div></li>
-          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center font-bold" aria-hidden="true">✓</span><div><div class="font-bold">Integrations are proven</div><p class="text-sm text-slate-500">Platform, CRM, bridge and payments already talk to each other.</p></div></li>
-          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center font-bold" aria-hidden="true">✓</span><div><div class="font-bold">Templates are ready</div><p class="text-sm text-slate-500">We brand, configure and test.</p></div></li>
+          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="font-bold">Servers are live</div><p class="text-sm text-slate-500">No waiting on hardware or hosting.</p></div></li>
+          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="font-bold">Integrations are proven</div><p class="text-sm text-slate-500">Platform, CRM, bridge and payments already talk to each other.</p></div></li>
+          <li class="flex gap-4 items-start rounded-[10px] bg-white p-4 shadow-md"><span class="w-9 h-9 shrink-0 rounded-full bg-brand text-navy-deep flex items-center justify-center" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="font-bold">Templates are ready</div><p class="text-sm text-slate-500">We brand, configure and test.</p></div></li>
         </ul>
         <p class="text-xs text-slate-500 mt-6 max-w-md mx-auto">Legal entity, licensing and banking follow their own schedule.</p>
       </div>
@@ -384,9 +385,9 @@
           <h3 class="text-2xl font-bold mb-2">Grey Label</h3>
           <p class="text-navy-mute text-sm leading-relaxed mb-5">Your brand on our managed MetaTrader server — lowest cost, quickest launch.</p>
           <ul class="space-y-2 text-sm text-white/80 mb-6">
-            <li class="flex gap-2"><span class="text-brand">✓</span> Branded MT4 / MT5</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Trader's Room + KYC</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Liquidity connection</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Branded MT4 / MT5</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Trader's Room + KYC</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Liquidity connection</li>
           </ul>
           <a href="forex-grey-label/mt4-grey-label/" class="inline-flex text-brand font-bold hover:underline">Read More →</a>
         </div>
@@ -400,9 +401,9 @@
           <h3 class="text-2xl font-bold mb-2">White Label</h3>
           <p class="text-navy-mute text-sm leading-relaxed mb-5">Manager access, your own groups and spreads, more ways to earn.</p>
           <ul class="space-y-2 text-sm text-white/80 mb-6">
-            <li class="flex gap-2"><span class="text-brand">✓</span> Manager terminal rights</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Custom groups &amp; spreads</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Deeper CRM automation</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Manager terminal rights</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Custom groups &amp; spreads</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Deeper CRM automation</li>
           </ul>
           <a href="forex-white-label/" class="inline-flex text-brand font-bold hover:underline">Read More →</a>
         </div>
@@ -413,9 +414,9 @@
           <h3 class="text-2xl font-bold mb-2">Turnkey</h3>
           <p class="text-navy-mute text-sm leading-relaxed mb-5">Platform, CRM, website, payments and liquidity in one bundle.</p>
           <ul class="space-y-2 text-sm text-white/80 mb-6">
-            <li class="flex gap-2"><span class="text-brand">✓</span> Full launch package</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Website &amp; branding</li>
-            <li class="flex gap-2"><span class="text-brand">✓</span> Licensing guidance</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Full launch package</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Website &amp; branding</li>
+            <li class="flex gap-2"><span class="text-brand mt-0.5"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Licensing guidance</li>
           </ul>
           <a href="forex-broker-turnkey/" class="inline-flex text-brand font-bold hover:underline">Read More →</a>
         </div>
@@ -559,22 +560,22 @@
     </div>
     <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
       <article class="rounded-[10px] bg-navy-card border border-white/10 p-7 flex flex-col">
-        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center font-extrabold mb-5" aria-hidden="true">01</span>
+        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-5" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span>
         <h3 class="text-xl font-bold mb-3">Momentum Wasn't Lost</h3>
         <p class="text-navy-mute text-sm leading-relaxed">Founders who arrive with traders already waiting care most about getting live while interest is still warm. Being able to onboard clients within days, rather than months, is usually the first thing they mention.</p>
       </article>
       <article class="rounded-[10px] bg-navy-card border border-white/10 p-7 flex flex-col">
-        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center font-extrabold mb-5" aria-hidden="true">02</span>
+        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-5" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
         <h3 class="text-xl font-bold mb-3">Bills Matched the Quote</h3>
         <p class="text-navy-mute text-sm leading-relaxed">No one enjoys finding unexpected charges. Clients often point out that their invoices looked exactly like the proposal they signed.</p>
       </article>
       <article class="rounded-[10px] bg-navy-card border border-white/10 p-7 flex flex-col">
-        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center font-extrabold mb-5" aria-hidden="true">03</span>
+        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-5" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
         <h3 class="text-xl font-bold mb-3">Support That Didn't Need a Backstory</h3>
         <p class="text-navy-mute text-sm leading-relaxed">Because each broker has a contact who knows their configuration, nobody has to re-explain their groups or bridge settings every time something comes up.</p>
       </article>
       <article class="rounded-[10px] bg-navy-card border border-white/10 p-7 flex flex-col">
-        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center font-extrabold mb-5" aria-hidden="true">04</span>
+        <span class="w-11 h-11 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-5" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
         <h3 class="text-xl font-bold mb-3">Upgrades Without Drama</h3>
         <p class="text-navy-mute text-sm leading-relaxed">Several of our white label and admin license clients started on a grey label. They tell us that moving up without rebuilding their CRM or IB network was a big reason they stayed.</p>
       </article>
@@ -606,22 +607,22 @@
       </div>
       <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
         <div class="rounded-[10px] bg-white border border-slate-200 p-6 shadow-sm">
-          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center text-xl mb-4" aria-hidden="true">🌐</span>
+          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center mb-4 text-emerald-700" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 2.5 15.2 0 18M12 3c-2.5 2.8-2.5 15.2 0 18"/></svg></span>
           <h3 class="text-lg font-bold mb-2">Trader's Room in Multiple Languages</h3>
           <p class="text-slate-600 text-sm leading-relaxed">Adapts to any screen and supports multiple languages, so one system can serve clients in several regions.</p>
         </div>
         <div class="rounded-[10px] bg-white border border-slate-200 p-6 shadow-sm">
-          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center text-xl mb-4" aria-hidden="true">💳</span>
+          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center mb-4 text-emerald-700" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
           <h3 class="text-lg font-bold mb-2">Payments That Fit Each Region</h3>
           <p class="text-slate-600 text-sm leading-relaxed">Across Asia, Africa, Latin America and the Middle East, local payment rails often outperform international ones. We connect PSPs that specialise in those regions.</p>
         </div>
         <div class="rounded-[10px] bg-white border border-slate-200 p-6 shadow-sm">
-          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center text-xl mb-4" aria-hidden="true">🛡️</span>
+          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center mb-4 text-emerald-700" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <h3 class="text-lg font-bold mb-2">KYC Set to Your Jurisdiction</h3>
           <p class="text-slate-600 text-sm leading-relaxed">Required documents, blocked countries, risk thresholds and enhanced due diligence triggers can all be configured to suit your jurisdiction and policies.</p>
         </div>
         <div class="rounded-[10px] bg-white border border-slate-200 p-6 shadow-sm">
-          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center text-xl mb-4" aria-hidden="true">🎨</span>
+          <span class="w-11 h-11 rounded-[10px] bg-brand/15 flex items-center justify-center mb-4 text-emerald-700" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3Z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
           <h3 class="text-lg font-bold mb-2">Branding for Your Audience</h3>
           <p class="text-slate-600 text-sm leading-relaxed">A brand for professional European traders should look different from one aimed at first-timers in Southeast Asia or Latin America. We build an identity that speaks to the people you serve.</p>
         </div>
@@ -685,58 +686,20 @@
 
 <!-- ========== FOOTER ========== -->
 <footer class="bg-[#000420] border-t border-white/5 pt-16 pb-8 relative overflow-hidden">
-  <img src="assets/images/footer/footer-v1-img1.png" alt="" class="pointer-events-none absolute right-0 bottom-0 w-64 opacity-30 hidden lg:block" />
+  <img src="./assets/images/footer/footer-v1-img1.png" alt="" width="256" height="256" class="pointer-events-none absolute right-0 bottom-0 w-56 opacity-[0.12] hidden xl:block" />
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6 relative">
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-12 mb-12 border-b border-white/10">
+      <li class="flex items-start gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><span><span class="block font-bold text-sm">Live in about 2 days</span><span class="block text-navy-mute text-sm leading-snug">Technical go-live once we have your branding and details.</span></span></li><li class="flex items-start gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span><span class="block font-bold text-sm">One support team</span><span class="block text-navy-mute text-sm leading-snug">One contract, one invoice, one team that knows your setup.</span></span></li><li class="flex items-start gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="block font-bold text-sm">Everything connected</span><span class="block text-navy-mute text-sm leading-snug">Platform, CRM, liquidity and payments already talking to each other.</span></span></li><li class="flex items-start gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="block font-bold text-sm">Know your rules</span><span class="block text-navy-mute text-sm leading-snug">Rules vary by jurisdiction. Speak with your compliance advisers.</span></span></li>
+    </ul>
     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
       <div class="lg:col-span-1">
         <div class="flex items-center gap-2 mb-4">
-          <span class="w-8 h-8 rounded-md bg-brand flex items-center justify-center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 18V10M9 18V6M14 18V12M19 18V4" stroke="#051509" stroke-width="2.5" stroke-linecap="round"/></svg>
-          </span>
-          <span class="font-bold text-lg">MT4<span class="text-brand">Grey</span>Label</span>
+          <svg width="36" height="36" viewBox="0 0 48 48" class="shrink-0" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#50fa7b"/><path d="M12 35V16l12 12 12-15M28 12.5h8.5V21" fill="none" stroke="#000420" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="leading-none"><span class="block text-lg font-extrabold tracking-tight">MT4</span><span class="block text-[10px] font-semibold tracking-[0.28em] text-brand mt-1">GREY LABEL</span></span>
         </div>
         <p class="text-navy-mute text-sm leading-relaxed">Broker technology to go live in about 2 days — grey label, white label, admin license and turnkey.</p>
       </div>
-      <div>
-        <h4 class="font-bold mb-4">Platforms</h4>
-        <ul class="space-y-2 text-sm text-navy-mute">
-          <li><a class="hover:text-brand" href="forex-grey-label/mt4-grey-label/">MT4 Grey Label</a></li>
-          <li><a class="hover:text-brand" href="forex-grey-label/mt5-grey-label/">MT5 Grey Label</a></li>
-          <li><a class="hover:text-brand" href="forex-white-label/">White Label</a></li>
-          <li><a class="hover:text-brand" href="mt-admin-license/">Admin License</a></li>
-          <li><a class="hover:text-brand" href="forex-broker-turnkey/">Turnkey</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold mb-4">Technology</h4>
-        <ul class="space-y-2 text-sm text-navy-mute">
-          <li><a class="hover:text-brand" href="forex-crm/">Forex CRM</a></li>
-          <li><a class="hover:text-brand" href="forex-liquidity/">Liquidity</a></li>
-          <li><a class="hover:text-brand" href="trading-platforms/">Platforms</a></li>
-          <li><a class="hover:text-brand" href="tools-for-brokers/mt-plugins/">Plugins</a></li>
-          <li><a class="hover:text-brand" href="tools-for-brokers/copy-trading/">Copy Trading</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold mb-4">Company</h4>
-        <ul class="space-y-2 text-sm text-navy-mute">
-          <li><a class="hover:text-brand" href="about-us/">About Us</a></li>
-          <li><a class="hover:text-brand" href="pricing/">Pricing</a></li>
-          <li><a class="hover:text-brand" href="get-quote/">Get a Quote</a></li>
-          <li><a class="hover:text-brand" href="faq/">FAQ</a></li>
-          <li><a class="hover:text-brand" href="blog/">Blog</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold mb-4">Legal</h4>
-        <ul class="space-y-2 text-sm text-navy-mute">
-          <li><a class="hover:text-brand" href="privacy-policy/">Privacy Policy</a></li>
-          <li><a class="hover:text-brand" href="terms-and-conditions/">Terms &amp; Conditions</a></li>
-          <li><a class="hover:text-brand" href="risk-disclosure/">Risk Disclosure</a></li>
-          <li><a class="hover:text-brand" href="contact/">Contact</a></li>
-          <li><a class="hover:text-brand" href="sitemap/">Sitemap</a></li>
-        </ul>
-      </div>
+      <div><h2 class="font-bold mb-4 text-base">Platforms</h2><ul class="space-y-2 text-sm text-navy-mute"><li><a class="hover:text-brand" href="./forex-grey-label/mt4-grey-label/">MT4 Grey Label</a></li><li><a class="hover:text-brand" href="./forex-grey-label/mt5-grey-label/">MT5 Grey Label</a></li><li><a class="hover:text-brand" href="./forex-white-label/">White Label</a></li><li><a class="hover:text-brand" href="./mt-admin-license/">Admin License</a></li><li><a class="hover:text-brand" href="./forex-broker-turnkey/">Turnkey</a></li></ul></div><div><h2 class="font-bold mb-4 text-base">Technology</h2><ul class="space-y-2 text-sm text-navy-mute"><li><a class="hover:text-brand" href="./forex-crm/">Forex CRM</a></li><li><a class="hover:text-brand" href="./forex-liquidity/">Liquidity</a></li><li><a class="hover:text-brand" href="./trading-platforms/">Platforms</a></li><li><a class="hover:text-brand" href="./tools-for-brokers/mt-plugins/">Plugins</a></li><li><a class="hover:text-brand" href="./tools-for-brokers/copy-trading/">Copy Trading</a></li></ul></div><div><h2 class="font-bold mb-4 text-base">Company</h2><ul class="space-y-2 text-sm text-navy-mute"><li><a class="hover:text-brand" href="./about-us/">About Us</a></li><li><a class="hover:text-brand" href="./pricing/">Pricing</a></li><li><a class="hover:text-brand" href="./get-quote/">Get a Quote</a></li><li><a class="hover:text-brand" href="./faq/">FAQ</a></li><li><a class="hover:text-brand" href="./blog/">Blog</a></li></ul></div><div><h2 class="font-bold mb-4 text-base">Legal</h2><ul class="space-y-2 text-sm text-navy-mute"><li><a class="hover:text-brand" href="./privacy-policy/">Privacy Policy</a></li><li><a class="hover:text-brand" href="./terms-and-conditions/">Terms &amp; Conditions</a></li><li><a class="hover:text-brand" href="./risk-disclosure/">Risk Disclosure</a></li><li><a class="hover:text-brand" href="./contact/">Contact</a></li><li><a class="hover:text-brand" href="./sitemap/">Sitemap</a></li></ul></div>
     </div>
     <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between gap-3 text-sm text-navy-mute">
       <p>© 2026 MT4 Grey Label. All rights reserved.</p>

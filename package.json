@@ -1,0 +1,10 @@
+{
+  "name": "mt4-grey-label-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MT4 Grey Label static site with a Google SMTP form endpoint (api/send.js)",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  },
+  "engines": { "node": ">=18" }
+}
