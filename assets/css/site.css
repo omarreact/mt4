@@ -130,3 +130,33 @@ table { max-width: 100%; }
     transition: none !important;
   }
 }
+
+/* ---------- Home hero slider ---------- */
+.hero-bg{background:
+  radial-gradient(60% 55% at 85% 20%, rgba(80,250,123,.16), transparent 70%),
+  radial-gradient(45% 50% at 5% 90%, rgba(80,250,123,.08), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.hero-stage{display:grid}
+.hero-stage .hero-slide{grid-area:1/1;position:relative;inset:auto;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s;background:none}
+.hero-stage .hero-slide.active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.hero-slide [data-h]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.hero-slide.active [data-h]{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.hero-slide .hero-img{transform:scale(1.12);transition:transform 7.5s ease-out}
+.hero-slide.active .hero-img{transform:scale(1)}
+.hero-chip{animation:heroChip 5s ease-in-out infinite}
+.hero-chip:nth-of-type(odd){animation-delay:-2.2s}
+@keyframes heroChip{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero-dot{text-align:left;color:rgba(255,255,255,.45);transition:color .3s;padding:6px 0;cursor:pointer}
+.hero-dot:hover,.hero-dot.active{color:#fff}
+.hero-dot-top{display:flex;align-items:baseline;gap:.5rem;font-size:.8rem;font-weight:600;margin-bottom:.6rem}
+.hero-dot-top b{color:#50fa7b;font-weight:800;font-size:.8rem;letter-spacing:.1em}
+.hero-dot-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-dot-bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.hero-dot-bar i{display:block;height:100%;width:0;background:#50fa7b;border-radius:3px}
+.hero-dot.active .hero-dot-bar i{animation:heroBar 7s linear forwards}
+.hero-paused .hero-dot.active .hero-dot-bar i{animation-play-state:paused}
+@keyframes heroBar{from{width:0}to{width:100%}}
+@media (max-width:640px){.hero-dot-top span{display:none}.hero-chip{padding:.5rem .65rem}}
+@media (prefers-reduced-motion:reduce){.hero-slide .hero-img,.hero-chip{animation:none;transition:none;transform:none}.hero-dot.active .hero-dot-bar i{animation:none;width:100%}.hero-slide [data-h]{transition:none}}

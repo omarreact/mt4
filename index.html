@@ -119,58 +119,89 @@
 
 <main>
 <!-- ========== HERO ========== -->
-<section class="relative min-h-[88vh] lg:min-h-[920px] overflow-hidden">
-  <!-- Slides -->
-  <div class="absolute inset-0">
-    <div class="hero-slide active absolute inset-0 bg-cover bg-center" style="background-image:url('assets/images/slides/slide-v1-1.jpg')" data-slide="0"></div>
-    <div class="hero-slide absolute inset-0 bg-cover bg-center" style="background-image:url('assets/images/slides/slide-v1-2.jpg')" data-slide="1"></div>
-    <div class="hero-slide absolute inset-0 bg-cover bg-center" style="background-image:url('assets/images/slides/slide-v1-3.jpg')" data-slide="2"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/40"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/30"></div>
-  </div>
-
-  <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 pt-16 lg:pt-24 pb-36 lg:pb-44">
-    <div class="grid lg:grid-cols-12 gap-8 items-end min-h-[520px]">
-      <!-- Left floating cards -->
-      <div class="lg:col-span-4 order-2 lg:order-1 space-y-5 reveal">
-        <div class="relative rounded-[10px] overflow-hidden bg-brand text-navy-deep p-6 shadow-[0_20px_60px_rgba(80,250,123,0.25)] animate-float">
-          <div class="absolute inset-0 opacity-30" style="background-image:url('assets/images/pattern/slider-v1-pattern.png');background-size:cover"></div>
-          <div class="relative">
-            <h3 class="text-2xl font-extrabold">Go Live Demo</h3>
-            <p class="text-sm mt-1 text-navy-deep/80">See branded MT4 + Trader's Room before you buy.</p>
-            <img src="assets/images/slides/slider-v1-mockup.png" alt="Platform mockup" class="mx-auto my-4 max-h-36 object-contain" />
-            <a href="get-quote/" class="inline-flex items-center gap-2 bg-navy-deep text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-black transition">Start Demo <span>→</span></a>
+<section class="hero-section relative overflow-hidden bg-navy-deep" aria-roledescription="carousel" aria-label="Featured">
+  <div class="hero-bg pointer-events-none absolute inset-0"></div>
+  <div class="relative mx-auto max-w-[1400px] px-4 sm:px-6 pt-12 lg:pt-20 pb-44 sm:pb-40">
+    <div class="hero-stage">
+    <article class="hero-slide active" data-slide="0" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <p class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand" data-h style="--d:.05s"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>MT4 Grey Label</p>
+          <h1 class="mt-5 text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight" data-h style="--d:.15s">Your brand on MetaTrader,<br /><span class="text-brand">live in about 2 days</span></h1>
+          <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/70" data-h style="--d:.25s">You bring the clients and the plan. We put your brand on MT4 with CRM, liquidity and payments already connected.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3" data-h style="--d:.35s">
+            <a href="forex-grey-label/mt4-grey-label/" class="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-bold text-navy-deep shadow-[0_0_30px_rgba(80,250,123,0.3)] transition hover:bg-brand-dark">Explore Grey Label <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="get-quote/" class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition hover:border-brand hover:text-brand">Get a Quote</a>
           </div>
         </div>
-        <div class="rounded-[10px] bg-navy-card/90 border border-white/10 p-5 backdrop-blur">
-          <p class="text-brand text-xs font-bold uppercase tracking-widest mb-1">Reference Calls Available</p>
-          <p class="text-white/70 text-sm leading-relaxed">Speak with brokers who've agreed to share their experience with us.</p>
-          <a href="about-us/testimonials/" class="inline-flex mt-3 text-sm text-brand font-semibold hover:underline">Read Client Feedback →</a>
-        </div>
-      </div>
-
-      <!-- Right content (slide text) -->
-      <div class="lg:col-span-8 order-1 lg:order-2 reveal" data-delay="80">
-        <div id="hero-copy">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] max-w-3xl">
-            MT4 Grey Label<br />broker tech to<br /><span class="text-brand">go live in 2 days</span>
-          </h1>
-          <p class="mt-6 text-lg text-white/75 max-w-xl leading-relaxed">You've got the clients, the contacts or the plan. What you don't have yet is a trading server, a client portal and a way to take deposits. That's the part we fix. Our mt4 grey label setup puts your brand on MetaTrader 4 with everything connected behind it.</p>
-          <div class="mt-8 flex flex-wrap items-center gap-6">
-            <a href="forex-grey-label/mt4-grey-label/" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand text-navy-deep font-bold hover:bg-brand-dark transition shadow-[0_0_30px_rgba(80,250,123,0.35)]">Explore Packages <span>→</span></a>
-            <div class="flex items-center gap-3">
-              <button type="button" class="relative play-ripple w-14 h-14 rounded-full border-2 border-brand text-brand flex items-center justify-center" aria-label="Watch overview">▶</button>
-              <div class="text-sm text-white/70 leading-snug">Master launch<br /><span class="text-white font-semibold">in minutes...</span></div>
+        <div class="lg:col-span-6 order-1 lg:order-2" data-h style="--d:.2s">
+          <div class="relative mx-auto max-w-[620px] lg:max-w-none">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand/40 via-transparent to-brand/10 blur-2xl opacity-60"></div>
+            <div class="hero-frame relative overflow-hidden rounded-[1.75rem] border border-white/15 aspect-[16/11] bg-navy-card shadow-2xl">
+              <img src="assets/images/slides/slide-v1-1.jpg" alt="" class="hero-img h-full w-full object-cover" fetchpriority="high" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-transparent to-transparent"></div>
             </div>
+            <div class="hero-chip absolute top-5 -left-3 lg:-left-8 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">Go live in about 2 days</span></div>
+            <div class="hero-chip absolute bottom-6 -right-2 lg:-right-6 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">Everything connected</span></div>
           </div>
         </div>
       </div>
+    </article>
+    <article class="hero-slide" data-slide="1" aria-roledescription="slide" aria-label="2 of 3">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <p class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand" data-h style="--d:.05s"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Complete Broker Stack</p>
+          <h2 class="mt-5 text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight" data-h style="--d:.15s">One provider for<br /><span class="text-brand">platform, CRM and payments</span></h2>
+          <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/70" data-h style="--d:.25s">Platform, CRM, liquidity and payments configured, tested and supported together by one forex technology provider.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3" data-h style="--d:.35s">
+            <a href="forex-crm/" class="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-bold text-navy-deep shadow-[0_0_30px_rgba(80,250,123,0.3)] transition hover:bg-brand-dark">See the Forex CRM <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="get-quote/" class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition hover:border-brand hover:text-brand">Get a Quote</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2" data-h style="--d:.2s">
+          <div class="relative mx-auto max-w-[620px] lg:max-w-none">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand/40 via-transparent to-brand/10 blur-2xl opacity-60"></div>
+            <div class="hero-frame relative overflow-hidden rounded-[1.75rem] border border-white/15 aspect-[16/11] bg-navy-card shadow-2xl">
+              <img src="assets/images/slides/slide-v1-2.jpg" alt="" class="hero-img h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-transparent to-transparent"></div>
+            </div>
+            <div class="hero-chip absolute top-5 -left-3 lg:-left-8 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">One support team</span></div>
+            <div class="hero-chip absolute bottom-6 -right-2 lg:-right-6 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">Liquidity and payments</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="hero-slide" data-slide="2" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <p class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand" data-h style="--d:.05s"><span class="h-1.5 w-1.5 rounded-full bg-brand"></span>Trading Platforms</p>
+          <h2 class="mt-5 text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight" data-h style="--d:.15s">Branded terminals on<br /><span class="text-brand">desktop, web and mobile</span></h2>
+          <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/70" data-h style="--d:.25s">Give clients your brand wherever they trade. Start on grey label and move up to white label or an admin license later.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3" data-h style="--d:.35s">
+            <a href="trading-platforms/" class="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-bold text-navy-deep shadow-[0_0_30px_rgba(80,250,123,0.3)] transition hover:bg-brand-dark">View Platforms <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="get-quote/" class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition hover:border-brand hover:text-brand">Get a Quote</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2" data-h style="--d:.2s">
+          <div class="relative mx-auto max-w-[620px] lg:max-w-none">
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand/40 via-transparent to-brand/10 blur-2xl opacity-60"></div>
+            <div class="hero-frame relative overflow-hidden rounded-[1.75rem] border border-white/15 aspect-[16/11] bg-navy-card shadow-2xl">
+              <img src="assets/images/slides/slide-v1-3.jpg" alt="" class="hero-img h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-transparent to-transparent"></div>
+            </div>
+            <div class="hero-chip absolute top-5 -left-3 lg:-left-8 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">MT4 and MT5</span></div>
+            <div class="hero-chip absolute bottom-6 -right-2 lg:-right-6 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-navy-deep/75 backdrop-blur-md px-3.5 py-2.5 shadow-xl" data-h style="--d:.55s"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/15 text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><span class="text-xs sm:text-sm font-semibold leading-tight">Grow without a rebuild</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
     </div>
-
-    <!-- Slider arrows -->
-    <div class="absolute right-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-3 z-10">
-      <button type="button" id="hero-prev" class="w-12 h-12 rounded-full border border-white/25 text-white hover:bg-brand hover:text-navy-deep hover:border-brand transition" aria-label="Previous">‹</button>
-      <button type="button" id="hero-next" class="w-12 h-12 rounded-full border border-white/25 text-white hover:bg-brand hover:text-navy-deep hover:border-brand transition" aria-label="Next">›</button>
+    <div class="mt-12 lg:mt-14 flex items-end gap-6">
+      <div class="hero-dots grid flex-1 grid-cols-3 gap-3 sm:gap-6 max-w-2xl"><button type="button" class="hero-dot active" data-go="0" aria-label="Go to slide 1"><span class="hero-dot-top"><b>01</b><span>Grey Label</span></span><span class="hero-dot-bar"><i></i></span></button><button type="button" class="hero-dot" data-go="1" aria-label="Go to slide 2"><span class="hero-dot-top"><b>02</b><span>Full Stack</span></span><span class="hero-dot-bar"><i></i></span></button><button type="button" class="hero-dot" data-go="2" aria-label="Go to slide 3"><span class="hero-dot-top"><b>03</b><span>Platforms</span></span><span class="hero-dot-bar"><i></i></span></button></div>
+      <div class="ml-auto flex gap-3">
+        <button type="button" id="hero-prev" class="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand hover:bg-brand hover:text-navy-deep" aria-label="Previous slide"><svg class="h-5 w-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" id="hero-next" class="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand hover:bg-brand hover:text-navy-deep" aria-label="Next slide"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
 

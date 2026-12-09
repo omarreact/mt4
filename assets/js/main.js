@@ -287,39 +287,54 @@
 (function () {
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   if (!slides.length) return;
-  const copies = [
-    {
-      title: 'MT4 Grey Label<br />broker tech to<br /><span class="text-brand">go live in 2 days</span>',
-      text: "You've got the clients and the plan. We put your brand on MetaTrader with CRM, liquidity and payments already connected."
-    },
-    {
-      title: 'Secure stack<br />for every<br /><span class="text-brand">new broker</span>',
-      text: 'One forex technology provider — platform, CRM, bridge and payments configured, tested and supported together.'
-    },
-    {
-      title: 'Best trading<br />tools for your<br /><span class="text-brand">broker brand</span>',
-      text: 'Branded terminals on desktop, web and mobile. Grow from grey label to admin license without a rebuild.'
-    }
-  ];
-  let idx = 0;
-  const copyRoot = document.getElementById('hero-copy');
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const stage = document.querySelector('.hero-section');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DURATION = 7000;
+  let idx = 0;
+  let timer = null;
+  let paused = false;
 
   function show(i) {
-    if (!slides.length) return;
     idx = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
-    if (copyRoot && copies[idx]) {
-      const h1 = copyRoot.querySelector('h1');
-      const p = copyRoot.querySelector('p');
-      if (h1) h1.innerHTML = copies[idx].title;
-      if (p) p.textContent = copies[idx].text;
-    }
+    slides.forEach((s, n) => {
+      s.classList.toggle('active', n === idx);
+      s.setAttribute('aria-hidden', n === idx ? 'false' : 'true');
+      s.querySelectorAll('a').forEach((a) => (a.tabIndex = n === idx ? 0 : -1));
+    });
+    dots.forEach((d, n) => {
+      d.classList.remove('active');
+      if (n === idx) { void d.offsetWidth; d.classList.add('active'); }
+      d.setAttribute('aria-current', n === idx ? 'true' : 'false');
+    });
+    restart();
+  }
+  function restart() {
+    clearTimeout(timer);
+    if (reduce || paused) return;
+    timer = setTimeout(() => show(idx + 1), DURATION);
   }
 
   document.getElementById('hero-next')?.addEventListener('click', () => show(idx + 1));
   document.getElementById('hero-prev')?.addEventListener('click', () => show(idx - 1));
-  if (!reduce) setInterval(() => show(idx + 1), 6500);
+  dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.go))));
+  if (stage) {
+    const pause = (v) => { paused = v; stage.classList.toggle('hero-paused', v); v ? clearTimeout(timer) : restart(); };
+    stage.addEventListener('mouseenter', () => pause(true));
+    stage.addEventListener('mouseleave', () => pause(false));
+    stage.addEventListener('focusin', () => pause(true));
+    stage.addEventListener('focusout', () => pause(false));
+    let x0 = null;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+  }
+  document.addEventListener('visibilitychange', () => { document.hidden ? clearTimeout(timer) : restart(); });
+  show(0);
 
   ['mq1', 'mq2'].forEach((id) => {
     const el = document.getElementById(id);
