@@ -65,8 +65,66 @@ body {
 
 :focus-visible { outline: 2px solid var(--thm-primary-color); outline-offset: 2px; }
 
+/* ---------- Motion system (all additive; JS adds .motion to <html>) ---------- */
+:root { --ease: cubic-bezier(.22,.8,.24,1); }
+@keyframes pageIn { from { opacity: 0 } to { opacity: 1 } }
+body { animation: pageIn .45s ease both; }
+
+/* Scroll-reveal variants (classes are added by main.js, so no-JS stays visible) */
+.rv { opacity: 0; transition: opacity .75s var(--ease), transform .75s var(--ease), translate .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease; will-change: opacity, transform; }
+.rv-up    { transform: translateY(32px); }
+.rv-left  { transform: translateX(-40px); }
+.rv-right { transform: translateX(40px); }
+.rv-zoom  { transform: scale(.94); }
+.rv-fade  { transform: none; }
+.rv.rv-in { opacity: 1; transform: none; will-change: auto; }
+
+/* Scroll progress bar */
+#scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #50fa7b, #6af79d); pointer-events: none; }
+
+/* Header: hides on scroll down, returns on scroll up */
+#site-header { transition: transform .35s var(--ease), box-shadow .3s ease, background-color .3s ease; }
+#site-header.header-hidden { transform: translateY(-100%); }
+
+/* Banner images: slow zoom (scale) + JS parallax (translate) compose */
+[data-kb] { animation: kenburns 22s ease-in-out infinite alternate; will-change: scale, translate; }
+@keyframes kenburns { from { scale: 1.08 } to { scale: 1.18 } }
+
+/* Hover polish. Uses individual `translate`, so it never fights reveal's `transform`. */
+@media (hover: hover) and (pointer: fine) {
+  main .grid > [class*="rounded"] { transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease, opacity .75s var(--ease), transform .75s var(--ease); }
+  main .grid > [class*="rounded"]:hover { translate: 0 -6px; box-shadow: 0 18px 40px -14px rgba(80,250,123,.28); }
+  main .overflow-hidden:not(section) > img:not([data-kb]) { transition: scale .7s var(--ease); }
+  main .overflow-hidden:not(section):hover > img:not([data-kb]) { scale: 1.06; }
+}
+a[class*="bg-brand"], button[class*="bg-brand"] { transition: translate .2s ease, box-shadow .25s ease, background-color .2s ease, filter .2s ease; }
+@media (hover: hover) {
+  a[class*="bg-brand"]:hover, button[class*="bg-brand"]:hover { translate: 0 -2px; box-shadow: 0 10px 26px -8px rgba(80,250,123,.55); }
+}
+a[class*="bg-brand"]:active, button[class*="bg-brand"]:active { translate: 0 0; box-shadow: none; filter: brightness(.95); }
+
+/* Touch: comfortable tap targets for text links */
+@media (pointer: coarse) {
+  main a[class*="text-brand"]:not(p a):not(li a):not([class*="bg-brand"]) { display: inline-flex; align-items: center; min-height: 44px; }
+  footer a { display: inline-block; padding-block: 6px; }
+}
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, iframe, svg { max-width: 100%; }
+table { max-width: 100%; }
+
+/* Mobile menu open + FAQ answer + form success */
+#mobile-menu:not(.hidden) { animation: menuIn .28s var(--ease) both; }
+@keyframes menuIn { from { opacity: 0; translate: 0 -10px } to { opacity: 1; translate: 0 0 } }
+.form-success { animation: pop .45s var(--ease) both; }
+@keyframes pop { from { opacity: 0; scale: .96 } to { opacity: 1; scale: 1 } }
+#back-top { transition: translate .2s ease, box-shadow .2s ease; }
+#back-top:hover { translate: 0 -3px; box-shadow: 0 10px 24px -8px rgba(80,250,123,.6); }
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal, .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-kb], body, #mobile-menu, .form-success { animation: none !important; }
+  #scroll-progress { display: none; }
   .animate-float, .ticker-track, .marquee-left, .marquee-right, .play-ripple::after, .progress-fill {
     animation: none !important;
     transition: none !important;

@@ -19,6 +19,16 @@
     });
   }
 
+  document.querySelectorAll('[data-msub] > div > button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      btn.querySelector('svg').classList.toggle('rotate-180', !open);
+      if (panel) panel.classList.toggle('hidden', open);
+    });
+  });
+
   window.addEventListener('scroll', () => {
     if (header) {
       if (window.scrollY > 40) header.classList.add('shadow-lg');
@@ -278,4 +288,106 @@
   } else {
     bars.forEach((b) => { b.style.width = b.getAttribute('data-width') || '0%'; });
   }
+})();
+
+
+/* ---------- Motion layer ---------- */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('motion');
+  const main = document.getElementById('main') || document.querySelector('main');
+  const header = document.getElementById('site-header');
+  const menu = document.getElementById('mobile-menu');
+
+  // Scroll progress bar
+  const bar = document.createElement('div');
+  bar.id = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  // Banner images: Ken Burns + parallax
+  const first = main && main.querySelector(':scope > section');
+  const kb = first ? Array.from(first.querySelectorAll('img')).filter((i) => {
+    const c = i.className || '';
+    return /absolute/.test(c) && /object-cover/.test(c);
+  }) : [];
+  kb.forEach((i) => i.setAttribute('data-kb', ''));
+
+  // Auto-assign reveal variants
+  const seen = new Set();
+  function tag(el, variant, delay) {
+    if (!el || seen.has(el) || el.classList.contains('reveal') || el.closest('.reveal')) return;
+    if (el.closest('header, #mobile-menu, .hero-slide, [data-kb]') || /translate|absolute|fixed/.test(el.className || '')) return;
+    seen.add(el);
+    el.classList.add('rv', 'rv-' + variant);
+    if (delay) el.setAttribute('data-rv-delay', String(delay));
+  }
+  if (main) {
+    main.querySelectorAll('section').forEach((sec) => {
+      sec.querySelectorAll(':scope h1, :scope h2, :scope h3.text-3xl, :scope .section-eyebrow').forEach((h) => {
+        if (!h.closest('.grid > *')) tag(h, 'up');
+      });
+      sec.querySelectorAll('.grid').forEach((g) => {
+        const kids = Array.from(g.children);
+        const split = kids.length === 2 && /(?:^|\s)(?:lg|xl|md):grid-cols-2/.test(g.className);
+        kids.forEach((k, i) => {
+          if (split) tag(k, i === 0 ? 'left' : 'right');
+          else tag(k, 'up', Math.min(i % 4, 3) * 90);
+        });
+      });
+      sec.querySelectorAll(':scope > div > p, :scope > div > div > p, :scope .container > p, :scope ul.space-y-3, :scope form, :scope table').forEach((p) => {
+        if (!p.closest('.grid > *')) tag(p, 'up');
+      });
+      sec.querySelectorAll(':scope a[class*="bg-brand"], :scope a[class*="border-white"]').forEach((a) => {
+        if (!a.closest('.grid > *, .rv')) tag(a, 'fade');
+      });
+    });
+    const footer = document.querySelector('footer');
+    if (footer) footer.querySelectorAll('.grid > *').forEach((k, i) => tag(k, 'up', Math.min(i, 3) * 90));
+  }
+
+  const targets = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        setTimeout(() => el.classList.add('rv-in'), Number(el.getAttribute('data-rv-delay') || 0));
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach((el) => io.observe(el));
+  } else {
+    targets.forEach((el) => el.classList.add('rv-in'));
+  }
+  // Safety net: nothing may stay hidden if the observer never fires (print, hidden tab, odd embeds)
+  window.addEventListener('beforeprint', () => targets.forEach((el) => el.classList.add('rv-in')));
+  setTimeout(() => {
+    targets.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('rv-in');
+    });
+  }, 2500);
+
+  // Scroll-linked: progress bar, parallax, header hide/show
+  let lastY = window.scrollY, ticking = false;
+  const wide = window.matchMedia('(min-width: 768px)');
+  function frame() {
+    ticking = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (wide.matches && y < window.innerHeight * 1.2) kb.forEach((i) => { i.style.translate = '0 ' + (y * 0.18).toFixed(1) + 'px'; });
+    if (header) {
+      const menuOpen = menu && !menu.classList.contains('hidden');
+      const down = y > lastY + 6, up = y < lastY - 6;
+      if (y < 160 || up || menuOpen) header.classList.remove('header-hidden');
+      else if (down) header.classList.add('header-hidden');
+    }
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
 })();
