@@ -211,7 +211,7 @@
       const box = form.querySelector('input[type="checkbox"][name="consent"]');
       if (box) payload.consent = box.checked;
       busy(true);
-      fetch(window.MT4_FORM_ENDPOINT || '/api/send', {
+      fetch(window.MT4_FORM_ENDPOINT || '/api/send/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
