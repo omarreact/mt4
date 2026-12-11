@@ -1,20 +1,20 @@
-/* Tradebro tokens + shared motion (theme-green) */
+/* MT4GreyLabel.io brand tokens + shared motion */
 :root {
-  --thm-primary-color: #50fa7b;
-  --thm-primary-color-rgb: 80, 250, 123;
+  --thm-primary-color: #00FF88;
+  --thm-primary-color-rgb: 0, 255, 136;
   --thm-body-font-color: #646966;
-  --thm-body-font-color-2: #a4a6b4;
+  --thm-body-font-color-2: #A8B2C7;
   --thm-heading-font-color: #051509;
-  --thm-black-bg: #000420;
-  --thm-black-bg-2: #0a0e29;
-  --thm-gray-bg: #f1f7f3;
-  --thm-border-color: #e1e7e3;
+  --thm-black-bg: #0B1221;
+  --thm-black-bg-2: #121A2E;
+  --thm-gray-bg: #F4F7FB;
+  --thm-border-color: #DCE3EF;
   --thm-border-color-1: #1a1e37;
   --thm-border-radius: 10px;
   --thm-body-font-size: 18px;
   --thm-body-line-height: 28px;
-  --thm-font: "Hanken Grotesk", sans-serif;
-  --thm-font-2: "Moderustic", sans-serif;
+  --thm-font: "Inter", sans-serif;
+  --thm-font-2: "Inter", sans-serif;
 }
 
 body {
@@ -81,7 +81,7 @@ body { animation: pageIn .45s ease both; }
 
 /* Scroll progress bar */
 #scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0);
-  background: linear-gradient(90deg, #50fa7b, #6af79d); pointer-events: none; }
+  background: linear-gradient(90deg, #00FF88, #00CC6A); pointer-events: none; }
 
 /* Header: hides on scroll down, returns on scroll up */
 #site-header { transition: transform .35s var(--ease), box-shadow .3s ease, background-color .3s ease; }
@@ -94,13 +94,13 @@ body { animation: pageIn .45s ease both; }
 /* Hover polish. Uses individual `translate`, so it never fights reveal's `transform`. */
 @media (hover: hover) and (pointer: fine) {
   main .grid > [class*="rounded"] { transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease, opacity .75s var(--ease), transform .75s var(--ease); }
-  main .grid > [class*="rounded"]:hover { translate: 0 -6px; box-shadow: 0 18px 40px -14px rgba(80,250,123,.28); }
+  main .grid > [class*="rounded"]:hover { translate: 0 -6px; box-shadow: 0 18px 40px -14px rgba(0,255,136,.28); }
   main .overflow-hidden:not(section) > img:not([data-kb]) { transition: scale .7s var(--ease); }
   main .overflow-hidden:not(section):hover > img:not([data-kb]) { scale: 1.06; }
 }
 a[class*="bg-brand"], button[class*="bg-brand"] { transition: translate .2s ease, box-shadow .25s ease, background-color .2s ease, filter .2s ease; }
 @media (hover: hover) {
-  a[class*="bg-brand"]:hover, button[class*="bg-brand"]:hover { translate: 0 -2px; box-shadow: 0 10px 26px -8px rgba(80,250,123,.55); }
+  a[class*="bg-brand"]:hover, button[class*="bg-brand"]:hover { translate: 0 -2px; box-shadow: 0 10px 26px -8px rgba(0,255,136,.55); }
 }
 a[class*="bg-brand"]:active, button[class*="bg-brand"]:active { translate: 0 0; box-shadow: none; filter: brightness(.95); }
 
@@ -119,7 +119,7 @@ table { max-width: 100%; }
 .form-success { animation: pop .45s var(--ease) both; }
 @keyframes pop { from { opacity: 0; scale: .96 } to { opacity: 1; scale: 1 } }
 #back-top { transition: translate .2s ease, box-shadow .2s ease; }
-#back-top:hover { translate: 0 -3px; box-shadow: 0 10px 24px -8px rgba(80,250,123,.6); }
+#back-top:hover { translate: 0 -3px; box-shadow: 0 10px 24px -8px rgba(0,255,136,.6); }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -133,8 +133,8 @@ table { max-width: 100%; }
 
 /* ---------- Home hero slider ---------- */
 .hero-bg{background:
-  radial-gradient(60% 55% at 85% 20%, rgba(80,250,123,.16), transparent 70%),
-  radial-gradient(45% 50% at 5% 90%, rgba(80,250,123,.08), transparent 70%),
+  radial-gradient(60% 55% at 85% 20%, rgba(0,255,136,.16), transparent 70%),
+  radial-gradient(45% 50% at 5% 90%, rgba(0,255,136,.08), transparent 70%),
   linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px,
   linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px;
   -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
@@ -151,12 +151,20 @@ table { max-width: 100%; }
 .hero-dot{text-align:left;color:rgba(255,255,255,.45);transition:color .3s;padding:6px 0;cursor:pointer}
 .hero-dot:hover,.hero-dot.active{color:#fff}
 .hero-dot-top{display:flex;align-items:baseline;gap:.5rem;font-size:.8rem;font-weight:600;margin-bottom:.6rem}
-.hero-dot-top b{color:#50fa7b;font-weight:800;font-size:.8rem;letter-spacing:.1em}
+.hero-dot-top b{color:#00FF88;font-weight:800;font-size:.8rem;letter-spacing:.1em}
 .hero-dot-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-dot-bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-.hero-dot-bar i{display:block;height:100%;width:0;background:#50fa7b;border-radius:3px}
+.hero-dot-bar i{display:block;height:100%;width:0;background:#00FF88;border-radius:3px}
 .hero-dot.active .hero-dot-bar i{animation:heroBar 7s linear forwards}
 .hero-paused .hero-dot.active .hero-dot-bar i{animation-play-state:paused}
 @keyframes heroBar{from{width:0}to{width:100%}}
 @media (max-width:640px){.hero-dot-top span{display:none}.hero-chip{padding:.5rem .65rem}}
 @media (prefers-reduced-motion:reduce){.hero-slide .hero-img,.hero-chip{animation:none;transition:none;transform:none}.hero-dot.active .hero-dot-bar i{animation:none;width:100%}.hero-slide [data-h]{transition:none}}
+
+/* MT4GreyLabel.io brand system */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--thm-primary-color:#00FF88;--thm-primary-color-rgb:0,255,136;--thm-body-font-color:#A8B2C7;--thm-body-font-color-2:#A8B2C7;--thm-heading-font-color:#FFFFFF;--thm-black-bg:#0B1221;--thm-black-bg-2:#121A2E;--thm-gray-bg:#F4F7FB;--thm-border-color:#DCE3EF;--thm-border-color-1:#26344B;--thm-font:"Inter",system-ui,sans-serif;--thm-font-2:"Inter",system-ui,sans-serif}
+body{font-family:"Inter",system-ui,sans-serif}
+/* Replace legacy inline logo artwork with the approved geometric 4 + rising-chart mark. */
+header a[href$="index.html"]>svg,header a[href$="index.html"] svg{background:url('/assets/images/brand/mt4greylabel-mark.svg') center/contain no-repeat}
+header a[href$="index.html"]>svg>* ,header a[href$="index.html"] svg>*{opacity:0}
