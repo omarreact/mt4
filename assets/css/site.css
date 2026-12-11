@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 /* MT4GreyLabel.io brand tokens + shared motion */
 :root {
   --thm-primary-color: #00FF88;
@@ -162,9 +163,12 @@ table { max-width: 100%; }
 @media (prefers-reduced-motion:reduce){.hero-slide .hero-img,.hero-chip{animation:none;transition:none;transform:none}.hero-dot.active .hero-dot-bar i{animation:none;width:100%}.hero-slide [data-h]{transition:none}}
 
 /* MT4GreyLabel.io brand system */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--thm-primary-color:#00FF88;--thm-primary-color-rgb:0,255,136;--thm-body-font-color:#A8B2C7;--thm-body-font-color-2:#A8B2C7;--thm-heading-font-color:#FFFFFF;--thm-black-bg:#0B1221;--thm-black-bg-2:#121A2E;--thm-gray-bg:#F4F7FB;--thm-border-color:#DCE3EF;--thm-border-color-1:#26344B;--thm-font:"Inter",system-ui,sans-serif;--thm-font-2:"Inter",system-ui,sans-serif}
 body{font-family:"Inter",system-ui,sans-serif}
 /* Replace legacy inline logo artwork with the approved geometric 4 + rising-chart mark. */
 header a[href$="index.html"]>svg,header a[href$="index.html"] svg{background:url('/assets/images/brand/mt4greylabel-mark.svg') center/contain no-repeat}
 header a[href$="index.html"]>svg>* ,header a[href$="index.html"] svg>*{opacity:0}
+
+/* Keep the shared footer mark consistent across every page. */
+footer svg[viewBox="0 0 48 48"]{background:url('/assets/images/brand/mt4greylabel-mark.svg') center/contain no-repeat}
+footer svg[viewBox="0 0 48 48"]>*{opacity:0}
