@@ -1,30 +1,30 @@
-/* Tradebro design language — extracted 2026-12-08 */
+/* MT4GreyLabel.io brand design tokens */
 tailwind.config = {
   theme: {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#50fa7b',
-          dark: '#0dcb52',
-          soft: '#6af79d',
-          ink: '#051509'
+          DEFAULT: '#00FF88',
+          dark: '#00CC6A',
+          soft: '#00CC6A',
+          ink: '#0B1221'
         },
         navy: {
-          DEFAULT: '#0a0e29',
-          deep: '#000420',
-          card: '#111736',
-          mute: '#a4a6b4',
-          border: '#1a1e37'
+          DEFAULT: '#121A2E',
+          deep: '#0B1221',
+          card: '#121A2E',
+          mute: '#A8B2C7',
+          border: '#26344B'
         },
         mist: {
-          DEFAULT: '#f1f7f3',
-          border: '#e1e7e3',
-          body: '#646966'
+          DEFAULT: '#F4F7FB',
+          border: '#DCE3EF',
+          body: '#26344B'
         }
       },
       fontFamily: {
-        sans: ['Hanken Grotesk', 'system-ui', 'sans-serif'],
-        display: ['Moderustic', 'Hanken Grotesk', 'system-ui', 'sans-serif']
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'Inter', 'system-ui', 'sans-serif']
       },
       borderRadius: {
         thm: '10px',
@@ -33,7 +33,7 @@ tailwind.config = {
       boxShadow: {
         thm: '0 0 30px rgba(0,0,0,0.1)',
         'thm-lg': '0 0 50px rgba(0,0,0,0.06)',
-        brand: '0 0 30px rgba(80,250,123,0.35)'
+        brand: '0 0 30px rgba(0,255,136,0.25)'
       },
       maxWidth: {
         site: '1400px',
