@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* MT4GreyLabel.io brand tokens + shared motion */
+:root {
+  --thm-primary-color: #00FF88;
+  --thm-primary-color-rgb: 0, 255, 136;
+  --thm-body-font-color: #646966;
+  --thm-body-font-color-2: #A8B2C7;
+  --thm-heading-font-color: #051509;
+  --thm-black-bg: #0B1221;
+  --thm-black-bg-2: #121A2E;
+  --thm-gray-bg: #F4F7FB;
+  --thm-border-color: #DCE3EF;
+  --thm-border-color-1: #1a1e37;
+  --thm-border-radius: 10px;
+  --thm-body-font-size: 18px;
+  --thm-body-line-height: 28px;
+  --thm-font: "Inter", sans-serif;
+  --thm-font-2: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--thm-font);
+  font-size: var(--thm-body-font-size);
+  line-height: var(--thm-body-line-height);
+  font-weight: 400;
+}
+
+.font-display { font-family: var(--thm-font-2); }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.animate-float { animation: float 3.6s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes pulse-ring { 0%{transform:scale(.85);opacity:.7} 70%{transform:scale(1.35);opacity:0} 100%{opacity:0} }
+.play-ripple::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:9999px;
+  border:2px solid var(--thm-primary-color);
+  animation:pulse-ring 1.8s infinite;
+}
+.hero-slide { opacity:0; transition: opacity .8s ease; }
+.hero-slide.active { opacity:1; }
+.ticker-track { animation: ticker 32s linear infinite; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-left { animation: mqL 40s linear infinite; }
+.marquee-right { animation: mqR 40s linear infinite; }
+@keyframes mqL { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes mqR { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.progress-fill { transition: width 1.4s ease; }
+.nav-link { position:relative; }
+.nav-link:hover .mega, .nav-link:focus-within .mega { visibility:visible; opacity:1; }
+.mega { visibility:hidden; opacity:0; transition:.2s; }
+
+/* Tradebro brand gradient accents */
+.bg-brand-grad {
+  background-image: linear-gradient(rgb(80, 249, 122) 10%, rgb(106, 247, 157) 60%);
+}
+.bg-hero-grad {
+  background-image: linear-gradient(40deg, rgb(0, 2, 19) 10%, rgb(5, 22, 140) 50%, rgb(0, 2, 19) 90%);
+}
+
+:focus-visible { outline: 2px solid var(--thm-primary-color); outline-offset: 2px; }
+
+/* ---------- Motion system (all additive; JS adds .motion to <html>) ---------- */
+:root { --ease: cubic-bezier(.22,.8,.24,1); }
+@keyframes pageIn { from { opacity: 0 } to { opacity: 1 } }
+body { animation: pageIn .45s ease both; }
+
+/* Scroll-reveal variants (classes are added by main.js, so no-JS stays visible) */
+.rv { opacity: 0; transition: opacity .75s var(--ease), transform .75s var(--ease), translate .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease; will-change: opacity, transform; }
+.rv-up    { transform: translateY(32px); }
+.rv-left  { transform: translateX(-40px); }
+.rv-right { transform: translateX(40px); }
+.rv-zoom  { transform: scale(.94); }
+.rv-fade  { transform: none; }
+.rv.rv-in { opacity: 1; transform: none; will-change: auto; }
+
+/* Scroll progress bar */
+#scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #00FF88, #00CC6A); pointer-events: none; }
+
+/* Header: hides on scroll down, returns on scroll up */
+#site-header { transition: transform .35s var(--ease), box-shadow .3s ease, background-color .3s ease; }
+#site-header.header-hidden { transform: translateY(-100%); }
+
+/* Banner images: slow zoom (scale) + JS parallax (translate) compose */
+[data-kb] { animation: kenburns 22s ease-in-out infinite alternate; will-change: scale, translate; }
+@keyframes kenburns { from { scale: 1.08 } to { scale: 1.18 } }
+
+/* Hover polish. Uses individual `translate`, so it never fights reveal's `transform`. */
+@media (hover: hover) and (pointer: fine) {
+  main .grid > [class*="rounded"] { transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease, background-color .3s ease, opacity .75s var(--ease), transform .75s var(--ease); }
+  main .grid > [class*="rounded"]:hover { translate: 0 -6px; box-shadow: 0 18px 40px -14px rgba(0,255,136,.28); }
+  main .overflow-hidden:not(section) > img:not([data-kb]) { transition: scale .7s var(--ease); }
+  main .overflow-hidden:not(section):hover > img:not([data-kb]) { scale: 1.06; }
+}
+a[class*="bg-brand"], button[class*="bg-brand"] { transition: translate .2s ease, box-shadow .25s ease, background-color .2s ease, filter .2s ease; }
+@media (hover: hover) {
+  a[class*="bg-brand"]:hover, button[class*="bg-brand"]:hover { translate: 0 -2px; box-shadow: 0 10px 26px -8px rgba(0,255,136,.55); }
+}
+a[class*="bg-brand"]:active, button[class*="bg-brand"]:active { translate: 0 0; box-shadow: none; filter: brightness(.95); }
+
+/* Touch: comfortable tap targets for text links */
+@media (pointer: coarse) {
+  main a[class*="text-brand"]:not(p a):not(li a):not([class*="bg-brand"]) { display: inline-flex; align-items: center; min-height: 44px; }
+  footer a { display: inline-block; padding-block: 6px; }
+}
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, iframe, svg { max-width: 100%; }
+table { max-width: 100%; }
+
+/* Mobile menu open + FAQ answer + form success */
+#mobile-menu:not(.hidden) { animation: menuIn .28s var(--ease) both; }
+@keyframes menuIn { from { opacity: 0; translate: 0 -10px } to { opacity: 1; translate: 0 0 } }
+.form-success { animation: pop .45s var(--ease) both; }
+@keyframes pop { from { opacity: 0; scale: .96 } to { opacity: 1; scale: 1 } }
+#back-top { transition: translate .2s ease, box-shadow .2s ease; }
+#back-top:hover { translate: 0 -3px; box-shadow: 0 10px 24px -8px rgba(0,255,136,.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-kb], body, #mobile-menu, .form-success { animation: none !important; }
+  #scroll-progress { display: none; }
+  .animate-float, .ticker-track, .marquee-left, .marquee-right, .play-ripple::after, .progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Home hero slider ---------- */
+.hero-bg{background:
+  radial-gradient(60% 55% at 85% 20%, rgba(0,255,136,.16), transparent 70%),
+  radial-gradient(45% 50% at 5% 90%, rgba(0,255,136,.08), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.hero-stage{display:grid}
+.hero-stage .hero-slide{grid-area:1/1;position:relative;inset:auto;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s;background:none}
+.hero-stage .hero-slide.active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.hero-slide [data-h]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.hero-slide.active [data-h]{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.hero-slide .hero-img{transform:scale(1.12);transition:transform 7.5s ease-out}
+.hero-slide.active .hero-img{transform:scale(1)}
+.hero-chip{animation:heroChip 5s ease-in-out infinite}
+.hero-chip:nth-of-type(odd){animation-delay:-2.2s}
+@keyframes heroChip{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero-dot{text-align:left;color:rgba(255,255,255,.45);transition:color .3s;padding:6px 0;cursor:pointer}
+.hero-dot:hover,.hero-dot.active{color:#fff}
+.hero-dot-top{display:flex;align-items:baseline;gap:.5rem;font-size:.8rem;font-weight:600;margin-bottom:.6rem}
+.hero-dot-top b{color:#00FF88;font-weight:800;font-size:.8rem;letter-spacing:.1em}
+.hero-dot-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-dot-bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.hero-dot-bar i{display:block;height:100%;width:0;background:#00FF88;border-radius:3px}
+.hero-dot.active .hero-dot-bar i{animation:heroBar 7s linear forwards}
+.hero-paused .hero-dot.active .hero-dot-bar i{animation-play-state:paused}
+@keyframes heroBar{from{width:0}to{width:100%}}
+@media (max-width:640px){.hero-dot-top span{display:none}.hero-chip{padding:.5rem .65rem}}
+@media (prefers-reduced-motion:reduce){.hero-slide .hero-img,.hero-chip{animation:none;transition:none;transform:none}.hero-dot.active .hero-dot-bar i{animation:none;width:100%}.hero-slide [data-h]{transition:none}}
+
+/* MT4GreyLabel.io brand system */
+:root{--thm-primary-color:#00FF88;--thm-primary-color-rgb:0,255,136;--thm-body-font-color:#A8B2C7;--thm-body-font-color-2:#A8B2C7;--thm-heading-font-color:#FFFFFF;--thm-black-bg:#0B1221;--thm-black-bg-2:#121A2E;--thm-gray-bg:#F4F7FB;--thm-border-color:#DCE3EF;--thm-border-color-1:#26344B;--thm-font:"Inter",system-ui,sans-serif;--thm-font-2:"Inter",system-ui,sans-serif}
+body{font-family:"Inter",system-ui,sans-serif}
+/* Replace legacy inline logo artwork with the approved geometric 4 + rising-chart mark. */
+header a[aria-label="MT4GreyLabel.io home"]>svg,header a[aria-label="MT4GreyLabel.io home"] svg{background:url('../images/brand/mt4greylabel-mark.svg') center/contain no-repeat}
+header a[aria-label="MT4GreyLabel.io home"]>svg>* ,header a[aria-label="MT4GreyLabel.io home"] svg>*{opacity:0}
+
+/* Keep the shared footer mark consistent across every page. */
+footer svg[viewBox="0 0 48 48"]{background:url('../images/brand/mt4greylabel-mark.svg') center/contain no-repeat}
+footer svg[viewBox="0 0 48 48"]>*{opacity:0}
